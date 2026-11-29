@@ -16,6 +16,6 @@ streamlit
 # Data collection (tmdb_enrichment.py, scraper.py)
 requests
 beautifulsoup4
-
+kagglehub
 # Tests
 pytest
