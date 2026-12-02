@@ -4,6 +4,8 @@ Predicts whether a film will be commercially successful from information availab
 (budget, genre, cast/director/studio track record, release timing), and tests whether critic scores add
 predictive value on top of that.
 
+**Live demo:** https://final-project-team-ngka34j8cngwqdmr3sccjx.streamlit.app
+
 > **Headline result:** pre-release information gives a modest but real signal (test PR-AUC ≈ 0.66–0.69
 > vs 0.50 for a random model on the ROI target). It is not a reliable greenlight oracle. The easier
 > revenue ≥ $100M target reaches test PR-AUC ≈ 0.87–0.89, but it is dominated by budget.
