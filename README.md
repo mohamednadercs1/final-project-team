@@ -24,7 +24,7 @@ final_project_team/
 ├── tests/          # pytest suite (leakage tests, scraper tests)
 ├── dev/            # make_sample_data.py (synthetic data for smoke tests)
 ├── data/           # not tracked: raw Kaggle CSVs + generated files
-├── models/         # not tracked: deployment artifacts (.joblib)
+├── models/         # deployment artifacts (.joblib), committed so the demo app runs online
 └── reports/        # metrics tables and figures
 ```
 
