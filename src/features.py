@@ -50,6 +50,10 @@ def _long_table(df, group):
 def add_history_features(df):
     """Mean log-ROI / log-revenue / vote of each person's (or studio's) EARLIER films only.
 
+    NOTE: the training pipeline now uses history_lagged.add_history_features_lagged (see
+    build_modeling_frame). This original version is kept for the tests and for comparison:
+    it orders by release date, so same-day releases can leak into each other.
+
     Rows are ordered by release date and every statistic is shift()-ed before the expanding mean,
     so a film never sees its own outcome (nor that of any later film).
     """
@@ -209,7 +213,11 @@ def build_modeling_frame():
     df = filter_modelable(df)
     df = add_targets(df)
     df = df.sort_values(["release_date", "id"]).reset_index(drop=True)
-    return add_history_features(df)
+
+    # EDIT: use the time-lagged history features (a film only sees films released at least
+    # HISTORY_LAG_DAYS before it). Imported locally because history_lagged imports from this module.
+    from history_lagged import add_history_features_lagged
+    return add_history_features_lagged(df, lag_days=config.HISTORY_LAG_DAYS)
 
 
 def main():

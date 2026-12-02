@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.base import clone
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (accuracy_score, average_precision_score, balanced_accuracy_score,
@@ -52,7 +52,7 @@ GB_MODELS = ("LightGBM", "XGBoost")
 def make_models(y, multiclass=False):
     pos_weight = 1.0 if multiclass else (y == 0).sum() / max((y == 1).sum(), 1)
     xgb_kw = {} if multiclass else {"scale_pos_weight": pos_weight}
-    return {
+    models = {
         "Logistic Regression": make_pipeline(
             SimpleImputer(strategy="median"), StandardScaler(),
             LogisticRegression(max_iter=5000, C=0.5, class_weight="balanced")),
@@ -69,6 +69,13 @@ def make_models(y, multiclass=False):
             colsample_bytree=0.8, eval_metric="logloss", tree_method="hist",
             random_state=config.SEED, n_jobs=1, **xgb_kw),
     }
+    # Soft-voting ensemble of three different model families (evaluated only; not deployed)
+    models["Ensemble (LR+LGBM+XGB)"] = VotingClassifier(
+        [("lr", clone(models["Logistic Regression"])),
+         ("lgbm", clone(models["LightGBM"])),
+         ("xgb", clone(models["XGBoost"]))],
+        voting="soft")
+    return models
 
 
 def oof_proba(model, X, y, cv):

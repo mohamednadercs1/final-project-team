@@ -27,3 +27,6 @@ cache/
 
 # raw Kaggle download (not tracked)
 archive/
+notebooks/*.bak.ipynb
+notebooks/*.before_eda.ipynb
+data_backup_before_merge.zip

@@ -146,3 +146,14 @@ def test_feature_matrix_has_no_post_release_columns():
     X = FeatureBuilder().fit(d).transform(d)
     leaked = sorted(set(X.columns) & set(POST_RELEASE))
     assert not leaked, f"post-release columns in the feature matrix: {leaked}"
+def test_lagged_rejects_missing_dates():
+    df = make_frame(30)
+    df.loc[3, "release_date"] = pd.NaT
+    with pytest.raises(ValueError):
+        add_history_features_lagged(df, LAG)
+
+
+def test_pipeline_uses_lagged_history():
+    import inspect
+    import features
+    assert "add_history_features_lagged" in inspect.getsource(features.build_modeling_frame)

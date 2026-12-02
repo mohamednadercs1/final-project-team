@@ -128,10 +128,10 @@ def run_lag_sweep(df, lags, y_col, model_names, n_boot):
     """Re-compute the history features with a release-date lag and compare the full greenlight model.
 
     The test films are identical in every row (same chronological split), so the comparison with the
-    current (lag-free) features is paired.
+    current (default 365-day lag) features is paired.
     """
     no_hist = df.drop(columns=[c for c in HISTORY_COLS if c in df.columns])
-    variants = [("current (no lag)", df)] + [(f"lag {lag} d", add_history_features_lagged(no_hist, lag)) for lag in lags]
+    variants = [("current (365 d, default)", df)] + [(f"lag {lag} d", add_history_features_lagged(no_hist, lag)) for lag in lags]
     out, ref = [], {}
     for label, frame in variants:
         train, test = temporal_split(frame)

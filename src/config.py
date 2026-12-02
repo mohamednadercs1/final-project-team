@@ -7,7 +7,7 @@ DATA_DIR = Path(os.getenv("MOVIE_DATA_DIR", ROOT / "data"))
 CACHE_DIR = DATA_DIR / "cache"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
-
+HISTORY_LAG_DAYS = 365
 # Files produced / consumed by the pipeline stages
 RAW_MOVIES = DATA_DIR / "tmdb_5000_movies.csv"
 RAW_CREDITS = DATA_DIR / "tmdb_5000_credits.csv"
