@@ -19,6 +19,10 @@ def add_history_features_lagged(df, lag_days=365):
     """Mean log-ROI / log-revenue / vote of each person's films released <= (release_date - lag_days)."""
     if lag_days < 1:
         raise ValueError("lag_days must be >= 1 (0 would let same-day releases leak)")
+    # EDIT: a missing date would give a NaT cutoff, which numpy sorts last -> the film would see ALL
+    # of its people's films, including future ones. Fail loudly instead.
+    if df["release_date"].isna().any():
+        raise ValueError("release_date has missing values; drop those films first")
     d = df.reset_index(drop=True)
     d = d.drop(columns=[c for c in HISTORY_COLS if c in d.columns])
     lag = pd.Timedelta(days=lag_days)

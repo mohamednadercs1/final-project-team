@@ -1,0 +1,13 @@
+CV,variant,PR-AUC,lift over base rate
+stratified 5-fold,XGBoost (current),0.6618,0.2416
+stratified 5-fold,XGBoost + recency weights (tau=15),0.653,0.2329
+stratified 5-fold,XGBoost + recency weights (tau=30),0.656,0.2359
+stratified 5-fold,XGBoost regularised,0.6621,0.242
+stratified 5-fold,Ensemble LR+LGBM+XGB,0.6792,0.2591
+stratified 5-fold,Ensemble LGBM+XGB,0.6639,0.2438
+time-respecting (5 expanding folds),XGBoost (current),0.5357,0.1612
+time-respecting (5 expanding folds),XGBoost + recency weights (tau=15),0.5306,0.1561
+time-respecting (5 expanding folds),XGBoost + recency weights (tau=30),0.5331,0.1585
+time-respecting (5 expanding folds),XGBoost regularised,0.5333,0.1588
+time-respecting (5 expanding folds),Ensemble LR+LGBM+XGB,0.5517,0.1771
+time-respecting (5 expanding folds),Ensemble LGBM+XGB,0.538,0.1635

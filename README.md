@@ -18,7 +18,7 @@ final_project_team/
 ├── pytest.ini
 ├── .env.example
 ├── src/            # config, data_cleaning, tmdb_enrichment, scraper, review_scraper,
-│                   # features, history_lagged, train_models, baselines, critic_study, app
+│                   # features, history_lagged, train_models, baselines, critic_study, experiments, app
 ├── scripts/        # setup_repo.sh
 ├── notebooks/      # final_project.ipynb
 ├── tests/          # pytest suite (leakage tests, scraper tests)
@@ -71,6 +71,7 @@ python src/train_models.py           # ROI target (default)
 python src/train_models.py --target revenue   # revenue >= $100M target (also: --target tier)
 python src/baselines.py              # ablations + lag sensitivity  -> reports/
 python src/critic_study.py           # critic-score comparison      -> reports/
+python src/experiments.py          # CV comparison of model variants (train period only) -> reports/experiments_cv.csv
 pytest -q                            # unit + leakage tests
 streamlit run src/app.py
 ```
@@ -114,6 +115,8 @@ Notes:
   earlier films (`*_prior_log_roi`, `*_prior_log_rev`, `*_prior_vote`, `*_n_prior`).
 - **Validation:** stratified 5-fold CV for model/threshold selection; the most recent 20% of films is a
   temporal test set never used for tuning. `baselines.py` adds an expanding-window (time-respecting) CV.
+- **Model-variant experiments:** `experiments.py` compares model variants with CV on the training period
+  only (the test set is never used) and writes `reports/experiments_cv.csv`.
 - **Thresholds:** the F1-optimal and cost-optimal decision thresholds are chosen on out-of-fold training
   predictions and then applied to the test set, so the test set is never used for tuning.
 - **Models:** Logistic Regression (baseline), Random Forest, LightGBM, XGBoost, and a soft-voting
@@ -205,7 +208,7 @@ Base rate: 27.6% of train films and 40.5% of test films (random PR-AUC = 0.405).
 | Is critic coverage biased? | `critic_study.py` | Coverage is 81% of the 3,829 modeled films (77% of train, 97% of test) but only 0–23% before 1975. Covered test films have a higher median budget ($30M vs $5M; only 23 test films are uncovered). |
 
 Detailed tables are saved in `reports/` (`metrics_roi.csv`, `cost_benefit_roi.csv`, `ablation_roi.csv`,
-`lag_sweep_roi.csv`, `critic_study_roi.csv`, `metrics_revenue.csv`, `cost_benefit_revenue.csv`).
+`lag_sweep_roi.csv`, `critic_study_roi.csv`, `metrics_revenue.csv`, `cost_benefit_revenue.csv`, `experiments_cv.csv`).
 
 ## Validating the scraper on the real site
 

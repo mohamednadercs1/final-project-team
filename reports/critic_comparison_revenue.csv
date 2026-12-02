@@ -1,0 +1,5 @@
+model,features,ROC-AUC,PR-AUC,delta PR-AUC [95% CI]
+Logistic Regression,greenlight,0.9019,0.8847,
+Logistic Regression,+ critic score,0.9152,0.9036,"+0.019 [+0.007, +0.033]"
+XGBoost,greenlight,0.9098,0.8911,
+XGBoost,+ critic score,0.9209,0.9081,"+0.017 [+0.004, +0.032]"

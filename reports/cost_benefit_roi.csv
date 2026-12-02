@@ -1,5 +1,6 @@
 model,cost threshold,TP,FP,FN,TN,cost ($M),saving vs best naive ($M)
-Logistic Regression,0.81,44,11,337,374,3645.0,165.0
-Random Forest,0.67,30,5,351,380,3635.0,175.0
-LightGBM,0.77,60,14,321,371,3560.0,250.0
-XGBoost,0.75,68,14,313,371,3480.0,330.0
+Logistic Regression,0.82,36,10,345,375,3700.0,110.0
+Random Forest,0.67,25,6,356,379,3710.0,100.0
+LightGBM,0.82,40,7,341,378,3585.0,225.0
+XGBoost,0.77,50,11,331,374,3585.0,225.0
+Ensemble (LR+LGBM+XGB),0.77,50,8,331,377,3510.0,300.0
