@@ -262,11 +262,11 @@ endorsed or certified by TMDB.
 
 | Member | Role | Main deliverables (in this repo) |
 |---|---|---|
-| **Ahmed Hamed Abdelazim** | Task 1: Data Cleaning & EDA | `src/data_cleaning.py` → `data/movies_parsed.pkl`; EDA in `notebooks/final_project.ipynb` |
-| **Aliaa Abdelrahman Talba** | Task 2: API Integration (TMDB API) | `src/tmdb_enrichment.py` → `data/tmdb_enriched.csv` |
-| **Tasneem Khaled Saad** | Task 3: Web Scraping (Critic Reception) | `src/scraper.py`, `src/review_scraper.py` → `data/critic_scores.csv`, `data/critic_scores_scraped.csv` |
-| **Mohanad Yasser Ahmed Khairy** | Task 4: Feature Engineering & Data Merging | `src/features.py`, `src/history_lagged.py` → `data/modeling_frame.pkl` |
-| **Mohamed Nader Galal Khaled** | Task 5: Modeling, Evaluation & Final Report | `src/train_models.py`, `src/baselines.py`, `src/critic_study.py`, `src/app.py`, final report & presentation |
+| **Ahmed Hamed Abdelazim** | Task 1: Web Scraping (Critic Reception) | `src/scraper.py`, `src/review_scraper.py` → `data/critic_scores.csv`, `data/critic_scores_scraped.csv` |
+| **Aliaa Abdelrahman Talba** | Task 2: Data Cleaning & Parsing | `src/data_cleaning.py` → `data/movies_parsed.pkl` |
+| **Tasneem Khaled Saad** | Task 3: Merging & Feature Engineering | `src/tmdb_enrichment.py`, `src/features.py`, `src/history_lagged.py` → `data/tmdb_enriched.csv`, `data/modeling_frame.pkl` |
+| **Mohanad Yasser Ahmed Khairy** | Task 4: EDA & Visualization | EDA and figures in `notebooks/final_project.ipynb` |
+| **Mohamed Nader Galal Khaled** | Task 5: Modeling, Evaluation & README | `src/train_models.py`, `src/baselines.py`, `src/critic_study.py`, `src/app.py`, README, final report & presentation |
 
 The course brief names the deliverables differently from the files in this repo. The equivalents are:
 `clean_tmdb.csv` → `data/movies_parsed.pkl`, `tmdb_api_features.csv` → `data/tmdb_enriched.csv`,
@@ -275,45 +275,36 @@ The course brief names the deliverables differently from the files in this repo.
 
 ### What each member did
 
-**Task 1 — Data Cleaning & EDA (Ahmed Hamed Abdelazim)**
-- Loaded the TMDB 5000 movies and credits files and merged them on movie id.
-- Parsed the JSON columns (genres, production companies, cast, crew, keywords).
-- Handled budget/revenue = 0 (treated as missing), other missing values, and duplicates.
-- Defined the success targets (revenue ≥ $100M and ROI ≥ 2.5×) and produced the EDA (target
-  distribution, budget vs. revenue, genres, seasons) with 5–7 visualizations.
-- Report sections: Dataset Description, EDA, Data Cleaning.
-
-**Task 2 — API Integration (Aliaa Abdelrahman Talba)**
-- Registered for a TMDB API key and fetched, per movie id: popularity, vote average/count, production
-  companies, runtime, release info, top cast.
-- Implemented rate-limit handling, retries, and 404/missing-response handling.
-- Cached all responses as JSON (resumable run) and cleaned the returned data (duplicates, parsing,
-  unified column names).
-- Report sections: API Integration, Challenges.
-
-**Task 3 — Web Scraping (Tasneem Khaled Saad)**
+**Task 1 — Web Scraping (Ahmed Hamed Abdelazim)**
 - Chose the sources and checked `robots.txt` (Wikipedia articles for RT/Metacritic scores; Rotten
   Tomatoes itself is not scraped because its terms of use forbid it).
 - Wrote the scraper (`requests` + `BeautifulSoup`) with a descriptive User-Agent, ≥ 1 s delay, and
   backoff on 429/5xx.
 - Matched titles to TMDB (title + year), handled missing films/scores, and validated data quality.
-- Report sections: Web Scraping, Ethics/Limitations.
 
-**Task 4 — Feature Engineering & Data Merging (Mohanad Yasser Ahmed Khairy)**
-- Merged TMDB CSV + API + scraped scores into one modeling dataset.
-- Built features: release month/season, genre count and one-hot, director/cast/studio history, company
-  size, log budget.
-- Handled encoding, scaling, missing values, feature selection, and a leakage-free train/test split
-  (no revenue-derived features; history uses only earlier films).
-- Report sections: Feature Engineering, Data Integration.
+**Task 2 — Data Cleaning & Parsing (Aliaa Abdelrahman Talba)**
+- Loaded the TMDB 5000 movies and credits files and merged them on movie id.
+- Parsed the JSON columns (genres, production companies, cast, crew, keywords).
+- Handled budget/revenue = 0 (treated as missing), other missing values, duplicates and release dates.
 
-**Task 5 — Modeling, Evaluation & Final Report (Mohamed Nader Galal Khaled)**
+**Task 3 — Merging & Feature Engineering (Tasneem Khaled Saad)**
+- Fetched the TMDB API data (rate-limit handling, retries, JSON cache) and merged TMDB CSV + API +
+  scraped scores into one modeling dataset.
+- Defined the success targets (ROI ≥ 2.5× and revenue ≥ $100M).
+- Built features: release month/season, genre count and one-hot, director/cast/studio history,
+  company size, log budget; leakage-free history (uses only earlier films).
+
+**Task 4 — EDA & Visualization (Mohanad Yasser Ahmed Khairy)**
+- Analysed the target distribution, budget vs. revenue, genres and seasons.
+- Produced the EDA visualizations (5–7 plots) in the notebook.
+
+**Task 5 — Modeling, Evaluation & README (Mohamed Nader Galal Khaled)**
 - Trained Logistic Regression, Random Forest, LightGBM, XGBoost and an ensemble with class-imbalance
-  handling and stratified cross-validation (fixed hyperparameters; decision thresholds are tuned on
-  out-of-fold predictions).
-- Evaluated on a temporal test set (Accuracy, Precision, Recall, F1, PR-AUC, ROC-AUC, confusion matrix,
-  cost analysis) for both targets.
+  handling and stratified cross-validation (fixed hyperparameters; thresholds tuned on out-of-fold
+  predictions).
+- Evaluated on a temporal test set (Accuracy, Precision, Recall, F1, PR-AUC, ROC-AUC, confusion
+  matrix, cost analysis) for both targets.
 - Tested whether critic scores improve prediction (with vs. without, bootstrap CIs) and ran the
   ablation and greenlight-gap robustness checks.
-- Produced SHAP/feature-importance explanations, the Streamlit app, the final report, and the
-  presentation.
+- Produced SHAP/feature-importance explanations, the Streamlit app, the README, the final report,
+  and the presentation.
