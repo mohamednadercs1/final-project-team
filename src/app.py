@@ -1,4 +1,4 @@
-"""Step 6 - Streamlit demo: enter a film's characteristics, get a hit/flop probability.
+"""Step 6 - Streamlit demo: enter a film's characteristics, get a hit/flop success score.
 
 Run:  streamlit run app.py        (after `python train_models.py`)
 """
@@ -44,7 +44,7 @@ with st.sidebar:
     st.write(f"**Base rate of success:** {art['base_rate']:.0%}")
     st.caption(f"Validation: {art['metrics']}")
     st.caption("Educational demo. Trained on historical TMDB data (revenue/budget in nominal USD); "
-               "probabilities are model estimates, not forecasts.")
+               "scores are model estimates, not calibrated probabilities or forecasts.")
 
 lookup, builder = art["lookup"], art["builder"]
 
@@ -88,7 +88,9 @@ if st.button("Predict", type="primary"):
     verdict = prob >= spec["threshold"]
 
     m1, m2, m3 = st.columns(3)
-    m1.metric("Probability of success", f"{prob:.0%}", f"{prob - art['base_rate']:+.0%} vs. base rate")
+    # CHANGED: the class-weighted models are not calibrated, so this is a score, not a probability,
+    # and the "vs. base rate" delta was removed because it was misleading.
+    m1.metric("Success score (model estimate)", f"{prob:.0%}")
     m2.metric("Verdict", "Likely HIT" if verdict else "Likely FLOP")
     m3.metric("Model used", "Post-screening (+critics)" if spec is art["critic"] else "Greenlight")
     st.progress(min(max(prob, 0.0), 1.0))
