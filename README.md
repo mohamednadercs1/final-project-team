@@ -263,7 +263,7 @@ endorsed or certified by TMDB.
 | Member | Role | Main deliverables (in this repo) |
 |---|---|---|
 | **Ahmed Hamed Abdelazim** | Task 1: Web Scraping (Critic Reception) | `src/scraper.py`, `src/review_scraper.py` → `data/critic_scores.csv`, `data/critic_scores_scraped.csv` |
-| **Aliaa Abdelrahman Talba** | Task 2: Data Cleaning & Parsing | `src/data_cleaning.py` → `data/movies_parsed.pkl` |
+| **Alyaa Abdelrahman Talba** | Task 2: Data Cleaning & Parsing | `src/data_cleaning.py` → `data/movies_parsed.pkl` |
 | **Tasneem Khaled Saad** | Task 3: Merging & Feature Engineering | `src/tmdb_enrichment.py`, `src/features.py`, `src/history_lagged.py` → `data/tmdb_enriched.csv`, `data/modeling_frame.pkl` |
 | **Mohanad Yasser Ahmed Khairy** | Task 4: EDA & Visualization | EDA and figures in `notebooks/final_project.ipynb` |
 | **Mohamed Nader Galal Khaled** | Task 5: Modeling, Evaluation & README | `src/train_models.py`, `src/baselines.py`, `src/critic_study.py`, `src/app.py`, README, final report & presentation |
@@ -282,7 +282,7 @@ The course brief names the deliverables differently from the files in this repo.
   backoff on 429/5xx.
 - Matched titles to TMDB (title + year), handled missing films/scores, and validated data quality.
 
-**Task 2 — Data Cleaning & Parsing (Aliaa Abdelrahman Talba)**
+**Task 2 — Data Cleaning & Parsing (Alyaa Abdelrahman Talba)**
 - Loaded the TMDB 5000 movies and credits files and merged them on movie id.
 - Parsed the JSON columns (genres, production companies, cast, crew, keywords).
 - Handled budget/revenue = 0 (treated as missing), other missing values, duplicates and release dates.
